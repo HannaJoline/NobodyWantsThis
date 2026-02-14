@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💛</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+  }
+
+  /* --- Password screen --- */
+  #lock-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, #1a0a0a, #2d0a0a, #1a0a0a);
+    min-height: 100vh;
+    width: 100%;
+    justify-content: center;
+  }
+
+  #lock-screen .heart-icon {
+    font-size: 5rem;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  #lock-screen p {
+    color: #ffaaaa;
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  #lock-screen input {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid #cc4444;
+    border-radius: 2rem;
+    background: rgba(255,255,255,0.05);
+    color: #ffcccc;
+    font-size: 1.1rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  #lock-screen input::placeholder { color: #884444; }
+  #lock-screen input:focus { border-color: #ff6666; }
+
+  #lock-screen button {
+    padding: 0.7rem 2.5rem;
+    border: none;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, #cc3344, #ee5566);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  #lock-screen button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(204,51,68,0.5);
+  }
+
+  .shake {
+    animation: shake 0.4s ease-in-out;
+  }
+
+  /* --- Main content --- */
+  #content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #1a0505, #2d0a0a, #1a0505);
+    justify-content: center;
+    padding-bottom: 4rem;
+    gap: 2rem;
+  }
+
+  .floating-hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floating-hearts span {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: float linear infinite;
+    opacity: 0.3;
+  }
+
+  #content > * { position: relative; z-index: 1; }
+
+  .big-heart {
+    font-size: 6rem;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: #ff4466;
+    text-shadow: 0 0 30px rgba(255,68,102,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  .love-letter {
+    max-width: 600px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,100,100,0.15);
+    border-radius: 1rem;
+    padding: 2rem;
+    color: #ffcccc;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    font-style: italic;
+    white-space: pre-line;
+  }
+
+  .signature {
+    color: #ff6677;
+    font-size: 1.3rem;
+    margin-top: 1rem;
+  }
+
+  /* --- Animations --- */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Password screen -->
+<div id="lock-screen">
+  <div class="heart-icon">🔒❤️</div>
+  <p>Bara för dig...</p>
+  <input type="password" id="password" placeholder="Lösenord" autofocus>
+  <button onclick="unlock()">Öppna</button>
+</div>
+
+<!-- Main content -->
+<div id="content">
+  <div class="floating-hearts" id="hearts"></div>
+  <div class="big-heart">❤️</div>
+  <h1>Jag älskar dig</h1>
+  <div class="love-letter">
+Tack för att du är min person.
+Tack för att du är så modig. För att du tänker så fritt. För att du våga gå där andra inte ens ser.
+
+Du gör mig till en bättre människa och du gör mitt liv 1000 gånger mer livfullt än utan dig. Du är på många många sätt det bästa med mig.
+
+Jag älskar dig för att du alltid fortsätter, för att du är så smart och för att du är den roligaste jag vet.
+
+Din famn är den varmaste och dina ögon är som Sven-Invars sjunger — "leende guldbruna ögon, så blå kan det aldrig mer bli".
+
+För du är den min enda.
+Jag älskar dig.
+  </div>
+  <div class="signature">/ Joline 💛</div>
+</div>
+
+<script>
+  // Password check
+  document.getElementById('password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') unlock();
+  });
+
+  function unlock() {
+    const input = document.getElementById('password');
+    if (input.value.toLowerCase() === 'birger') {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('content').style.display = 'flex';
+      spawnHearts();
+    } else {
+      input.classList.add('shake');
+      setTimeout(() => input.classList.remove('shake'), 400);
+      input.value = '';
+    }
+  }
+
+  // Floating hearts
+  function spawnHearts() {
+    const container = document.getElementById('hearts');
+    const emojis = ['❤️','💕','💛','💖','✨','💗'];
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement('span');
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = (8 + Math.random() * 12) + 's';
+      span.style.animationDelay = (Math.random() * 10) + 's';
+      span.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      container.appendChild(span);
+    }
+  }
+</script>
+
+</body>
+</html>
